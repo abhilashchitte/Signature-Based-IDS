@@ -120,7 +120,7 @@ Main/
 ```bash
 mkdir SBD
 cd SBD
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/abhilashchitte/Signature-Based-IDS.git
 ```
 
 ### 2. Create a Virtual Environment( To isolate the project python requirements)
@@ -238,7 +238,7 @@ It also provides hands-on exposure to network security monitoring and the fundam
 
 ## 👨‍💻 Author
 
-**Abhilash**
+**Abhilash CH**
 
 Cybersecurity | Network Security | Python | Blue Team Operations
 
