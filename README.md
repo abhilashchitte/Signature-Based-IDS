@@ -1,6 +1,8 @@
 # 🛡️ Signature-Based Intrusion Detection System (IDS)
 
 ---
+## 🌐 Project Report 
+[View Project Report](https://abhilashchitte.github.io/Signature-Based-IDS/)
 
 ## 📌 Project Overview
 
