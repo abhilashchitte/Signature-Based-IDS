@@ -1,7 +1,7 @@
 from scapy.all import DNS, DNSQR, IP, UDP, send
 
 # Replace dst with your lab/test resolver IP and iface with your test interface
-target_dns_ip = "192.168.1.4"
+target_dns_ip = "your lab ip address"
 iface_name = "eth0"
 
 packet = (
