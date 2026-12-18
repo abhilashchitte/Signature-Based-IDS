@@ -1,6 +1,6 @@
 import socket
 
-target_ip = "192.168.1.4"
+target_ip = "your lab ip-address"
 target_port = 8080
 
 boundary = "----LabBoundary7MA4YWxkTrZu0gW"
