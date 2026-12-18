@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project report for a Suricata-powered signature-based Network Intrusion Detection System.">
+<title>Signature-Based IDS | Project Report</title>
+<style>
+:root{--forest:#123c2b;--deep:#0b241b;--green:#176b45;--leaf:#23945f;--mint:#e9f7ef;--pale:#f5fbf7;--lime:#b9e7c9;--ink:#1c2b23;--muted:#627268;--line:#d8e8dd;--white:#fff;--shadow:0 12px 32px rgba(12,55,34,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1f7f3;color:var(--ink);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.page{max-width:1120px;margin:34px auto;background:var(--white);box-shadow:var(--shadow);border-radius:18px;overflow:hidden}.hero{background:radial-gradient(circle at 85% 15%,rgba(102,207,145,.24),transparent 28%),linear-gradient(130deg,var(--deep),var(--forest) 58%,#1b754c);color:white;padding:64px 7% 58px;position:relative}.eyebrow{text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:800;color:#bce9cb}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;max-width:800px;margin:18px 0}.hero p{max-width:730px;color:#e0f2e6;font-size:17px}.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.pill{border:1px solid rgba(255,255,255,.27);background:rgba(255,255,255,.09);padding:7px 13px;border-radius:999px;font-size:12px;color:#f0fff4}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 7%;background:#f7fcf8;border-bottom:1px solid var(--line)}.toolbar span{font-size:12px;color:var(--muted)}button{border:0;background:var(--green);color:white;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}button:hover{background:var(--forest)}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:42px 7% 70px}.toc{position:sticky;top:20px;align-self:start;border:1px solid var(--line);background:var(--pale);border-radius:12px;padding:18px}.toc strong{display:block;color:var(--forest);margin-bottom:10px}.toc a{display:block;text-decoration:none;color:#52675a;font-size:12px;padding:5px 0}.toc a:hover{color:var(--leaf)}main{min-width:0}.section{margin:0 0 42px;scroll-margin-top:20px}.section h2{font-size:24px;line-height:1.25;color:var(--forest);margin:0 0 16px;padding-bottom:11px;border-bottom:2px solid var(--lime)}.section h3{color:var(--green);font-size:17px;margin:23px 0 8px}.section p{margin:9px 0}.lead{font-size:16px;color:#405448}.callout{background:var(--mint);border-left:4px solid var(--leaf);padding:15px 18px;border-radius:0 9px 9px 0;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}.tile{border:1px solid var(--line);border-radius:11px;padding:15px;background:#fbfefc}.tile b{display:block;color:var(--forest);margin-bottom:5px}.tile small{color:var(--muted)}.flow{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.flow .node{width:min(100%,440px);text-align:center;padding:10px 14px;background:white;border:1px solid #b8dbc5;border-radius:8px;font-weight:700;color:var(--forest)}.flow .arrow{color:var(--leaf);font-weight:900;font-size:20px;line-height:1}.flow .branches{display:flex;gap:10px;width:min(100%,440px)}.flow .branches span{flex:1;text-align:center;padding:10px 5px;background:#e1f4e8;border-radius:7px;color:var(--forest);font-size:13px;font-weight:700}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:13px}th{background:var(--forest);color:white;text-align:left}td,th{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#f7fbf8}code{background:#edf5ef;color:#165638;padding:2px 5px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}pre{background:#10271c;color:#e5f5e9;padding:16px;border-radius:10px;overflow-x:auto;font-size:12px;line-height:1.65}pre code{background:none;color:inherit;padding:0}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 16px 42px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--mint);color:var(--green);font-weight:800;width:27px;height:27px;border-radius:50%;display:grid;place-items:center}.muted{color:var(--muted)}.footer{background:var(--deep);color:#d5e9dc;padding:25px 7%;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:#b9e7c9}.tag{display:inline-block;background:#e5f5ea;color:#17623e;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;margin:2px 3px 2px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:25px}.toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.toc strong{grid-column:1/-1}.grid{grid-template-columns:1fr}.page{margin:0;border-radius:0}.hero{padding:45px 6%}.layout{padding:30px 6% 50px}.toolbar{padding:12px 6%}}
+@media print{body{background:white;font-size:11pt}.page{margin:0;max-width:none;box-shadow:none;border-radius:0}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:35px 6%}.toolbar,.toc,button{display:none!important}.layout{display:block;padding:25px 6%}.section{break-inside:avoid;margin-bottom:28px}.flow,.tile,th,.footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.footer{break-inside:avoid}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div class="eyebrow">Cybersecurity Project Report</div>
+  <h1>Signature-Based<br>Intrusion Detection System</h1>
+  <p>A real-time Network Intrusion Detection System integrating Suricata, Python, SQLite and Streamlit to inspect network activity, process security alerts and present them through a central monitoring dashboard.</p>
+  <div class="hero-meta"><span class="pill">Network Security</span><span class="pill">Signature-Based Detection</span><span class="pill">Blue Team / SOC Concepts</span></div>
+</header>
+<div class="toolbar"><span>Prepared from the project repository documentation · Responsive HTML report</span><button onclick="window.print()">Print / Save as PDF</button></div>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents"><strong>Contents</strong>
+<a href="#abstract">01 · Abstract</a><a href="#introduction">02 · Introduction</a><a href="#objectives">03 · Objectives</a><a href="#architecture">04 · Architecture</a><a href="#stack">05 · Technology Stack</a><a href="#modules">06 · System Modules</a><a href="#workflow">07 · Workflow</a><a href="#setup">08 · Installation</a><a href="#testing">09 · Testing</a><a href="#security">10 · Security Notes</a><a href="#limitations">11 · Scope & Limitations</a><a href="#conclusion">12 · Conclusion</a></nav>
+<main>
+<section class="section" id="abstract"><h2>01. Abstract</h2>
+<p class="lead">The Signature-Based Intrusion Detection System (IDS) is a network security monitoring project designed to identify suspicious network activity using established detection signatures.</p>
+<p>Suricata acts as the primary network inspection and detection engine. It evaluates observed traffic against configured rules and writes structured events to its EVE JSON log. Python components consume these events, manage alerts and persist relevant records in an SQLite database. A Streamlit application presents traffic information, recent alerts and historical security events in an interactive dashboard.</p>
+<div class="callout"><b>Core idea:</b> detect using Suricata rules, process events with Python, retain alert records in SQLite, and make the results easier to inspect through Streamlit.</div>
+</section>
+<section class="section" id="introduction"><h2>02. Introduction</h2>
+<p>Networks generate large volumes of traffic, and potentially malicious activity can be difficult to identify through manual inspection alone. An IDS helps security operators observe network behaviour and identify traffic patterns that match known indicators or rules.</p>
+<p>This project implements a signature-based NIDS workflow. Rather than building a packet-signature engine from scratch, it uses Suricata's mature detection engine and focuses the Python application on event ingestion, alert handling, storage and visualisation.</p>
+<h3>What is signature-based detection?</h3><p>Signature-based detection compares network traffic or protocol attributes with predefined rules. When traffic satisfies a rule's conditions, the IDS can generate an alert. This approach is useful for identifying known patterns, but it may not recognise new or previously unseen attack behaviour unless suitable rules exist.</p>
+</section>
+<section class="section" id="objectives"><h2>03. Project Objectives</h2>
+<div class="grid">
+<div class="tile"><b>Network visibility</b><small>Monitor traffic through a configured network interface using Suricata.</small></div>
+<div class="tile"><b>Rule-based detection</b><small>Use Suricata signatures to identify traffic matching configured detection conditions.</small></div>
+<div class="tile"><b>Centralised alert handling</b><small>Read EVE JSON events and process relevant security alerts through Python.</small></div>
+<div class="tile"><b>Persistent records</b><small>Store alert information in SQLite for later review.</small></div>
+<div class="tile"><b>Visual monitoring</b><small>Present network statistics and alerts through a Streamlit dashboard.</small></div>
+<div class="tile"><b>Investigation support</b><small>Enable severity filtering and export of historical alert records.</small></div>
+</div></section>
+<section class="section" id="architecture"><h2>04. System Architecture</h2>
+<p>The application is organised as a pipeline. Suricata performs packet inspection and writes structured events; the Python layer reads and manages those events; SQLite retains alert records; and Streamlit provides the user-facing monitoring interface.</p>
+<div class="flow" role="img" aria-label="System data flow from network traffic through Suricata, EVE JSON, Python, SQLite and Streamlit dashboard">
+<div class="node">Network Traffic</div><div class="arrow">↓</div><div class="node">Suricata IDS Engine</div><div class="arrow">↓</div><div class="node">Suricata Detection Rules</div><div class="arrow">↓</div><div class="node">EVE JSON Event Log</div><div class="arrow">↓</div><div class="node">Python Event Processing &amp; Alert Management</div><div class="arrow">↓</div><div class="node">SQLite Database</div><div class="arrow">↓</div><div class="node">Streamlit Dashboard</div><div class="arrow">↓</div><div class="branches"><span>Overview</span><span>Live Monitor</span><span>Attack Logs</span></div>
+</div>
+<h3>Architecture components</h3>
+<ol><li><b>Capture and inspection:</b> Suricata monitors the selected network interface.</li><li><b>Detection:</b> configured Suricata rules inspect traffic and determine whether an event matches a signature.</li><li><b>Event output:</b> Suricata records structured event data in EVE JSON.</li><li><b>Application processing:</b> Python reads the event log and manages alert records.</li><li><b>Persistence:</b> SQLite stores alert details for historical access.</li><li><b>Presentation:</b> Streamlit displays monitoring summaries and alert information.</li></ol>
+</section>
+<section class="section" id="stack"><h2>05. Technology Stack</h2>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Role in the project</th></tr></thead><tbody>
+<tr><td><b>Suricata</b></td><td>Network IDS engine for traffic inspection and signature-based detection.</td></tr><tr><td><b>Python</b></td><td>Application logic, event processing and alert management.</td></tr><tr><td><b>Streamlit</b></td><td>Interactive web dashboard for security monitoring.</td></tr><tr><td><b>SQLite</b></td><td>Local relational database for storing alert records.</td></tr><tr><td><b>Pandas</b></td><td>Tabular data processing and manipulation.</td></tr><tr><td><b>Plotly</b></td><td>Interactive charts and visual representation of monitoring data.</td></tr><tr><td><b>Linux / Kali Linux</b></td><td>Development, configuration and controlled network testing environment.</td></tr><tr><td><b>Git &amp; GitHub</b></td><td>Version control and project source-code hosting.</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="modules"><h2>06. System Modules</h2>
+<h3>6.1 Suricata detection engine</h3><p>Suricata inspects packets on the configured interface and evaluates traffic against its enabled rules. Matching activity can produce alert events, which are written to the EVE JSON output.</p>
+<h3>6.2 Python event and alert processing</h3><p>The Python engine reads Suricata's EVE JSON output and processes relevant events for the application. The repository separates responsibilities across components such as packet/event capture, traffic analysis and alert management.</p>
+<h3>6.3 SQLite database</h3><p>The database provides local persistence for security alert records. The documented alert fields include timestamp, rule identifier, threat name, source IP, severity and supporting details.</p>
+<h3>6.4 Streamlit dashboard</h3><div class="grid">
+<div class="tile"><b>Overview</b><small>Summarises network traffic statistics and security alert information, including visual summaries.</small></div>
+<div class="tile"><b>Live Monitor</b><small>Displays recent security alerts and severity information in a monitoring view.</small></div>
+<div class="tile"><b>Attack Logs</b><small>Shows historical security events with severity-based filtering.</small></div>
+<div class="tile"><b>Export</b><small>Supports exporting alert records for further examination.</small></div>
+</div>
+</section>
+<section class="section" id="workflow"><h2>07. Operational Workflow</h2>
+<ol class="steps">
+<li><b>Start Suricata.</b> Confirm that the IDS service or process is running and monitoring the intended interface.</li>
+<li><b>Generate or observe network traffic.</b> Traffic is inspected by Suricata according to its configuration.</li>
+<li><b>Inspect EVE JSON.</b> Verify that events are being written to the configured log path.</li>
+<li><b>Run the Python application.</b> The event-processing components read and handle relevant records.</li>
+<li><b>Store alert information.</b> Processed alerts are recorded in the SQLite database.</li>
+<li><b>Launch the dashboard.</b> Streamlit displays the available overview, live monitoring and historical logs.</li>
+</ol>
+</section>
+<section class="section" id="setup"><h2>08. Installation and Execution</h2>
+<p>The following commands are based on the repository's documented Linux setup. Adjust paths and interface configuration to match the local environment.</p>
+<h3>Prerequisites</h3><p><span class="tag">Python 3.13.11 (README)</span><span class="tag">Suricata</span><span class="tag">Linux</span><span class="tag">pip</span><span class="tag">Git</span></p>
+<h3>Step 1 — Clone the repository</h3><pre><code>git clone https://github.com/abhilashchitte/Signature-Based-IDS.git
+cd Signature-Based-IDS</code></pre>
+<h3>Step 2 — Create and activate a virtual environment</h3><pre><code>python3 -m venv IDS
+source IDS/bin/activate</code></pre>
+<h3>Step 3 — Install Python dependencies</h3><pre><code>pip install -r requirements.txt</code></pre>
+<h3>Step 4 — Install Suricata</h3><pre><code>sudo apt update
+sudo apt install suricata -y
+suricata --build-info</code></pre>
+<h3>Step 5 — Review Suricata configuration</h3><pre><code>sudo nano /etc/suricata/suricata.yaml</code></pre><p>Check that the intended network interface is configured and that EVE JSON logging is enabled. Confirm that the application's configured EVE log path matches the actual Suricata output location.</p>
+<h3>Step 6 — Start Suricata and verify events</h3><pre><code>sudo systemctl start suricata
+sudo systemctl status suricata
+sudo tail -f /var/log/suricata/eve.json</code></pre>
+<h3>Step 7 — Launch the dashboard</h3><pre><code>streamlit run app.py</code></pre><p>Open the local address printed by Streamlit in a browser.</p>
+</section>
+<section class="section" id="testing"><h2>09. Testing and Validation</h2>
+<p>Testing should verify the complete path from traffic observation to dashboard presentation. The repository describes controlled network traffic generation and test scripts as validation approaches.</p>
+<div class="table-wrap"><table><thead><tr><th>Validation area</th><th>What to verify</th></tr></thead><tbody>
+<tr><td>Suricata operation</td><td>The engine starts successfully and monitors the intended interface.</td></tr><tr><td>EVE JSON output</td><td>Events are generated and appended to the expected log file.</td></tr><tr><td>Signature detection</td><td>Controlled traffic matching an enabled rule produces the expected alert event.</td></tr><tr><td>Python processing</td><td>The application reads and processes relevant EVE JSON alert records.</td></tr><tr><td>Database persistence</td><td>Alert records are inserted and remain available for historical review.</td></tr><tr><td>Dashboard display</td><td>Alerts and traffic summaries appear in the appropriate dashboard views.</td></tr><tr><td>Filtering and export</td><td>Severity filters and alert export produce the expected records.</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Evidence to attach in a formal submission:</b> screenshots of Suricata running, relevant EVE JSON alert entries, the dashboard overview, live alerts, historical attack logs, and a sample exported alert file. Only include test results that you have personally verified.</div>
+</section>
+<section class="section" id="security"><h2>10. Security Considerations</h2>
+<ul><li>Conduct scans and detection tests only on systems and networks for which explicit authorisation has been obtained.</li><li>Use an isolated lab or controlled test network when validating potentially disruptive traffic patterns.</li><li>Restrict access to the dashboard and database when operating beyond a local development environment.</li><li>Protect log files because they may contain internal IP addresses and other operational information.</li><li>Keep Suricata, its rule sets and Python dependencies updated through trusted sources.</li><li>Review alerts before treating them as confirmed incidents; IDS alerts can require contextual investigation.</li></ul>
+</section>
+<section class="section" id="limitations"><h2>11. Scope, Limitations and Future Enhancements</h2>
+<h3>Current scope</h3><p>The documented implementation focuses on signature-based network monitoring, event processing, alert storage and dashboard visualisation. It provides visibility into activity that Suricata's enabled rules can identify.</p>
+<h3>Known limitations of the approach</h3><ul><li>Signature-based detection depends on the quality, coverage and freshness of the enabled rules.</li><li>Previously unseen threats may not trigger an alert if no matching rule exists.</li><li>Encrypted traffic can limit visibility into application-layer content, depending on the protocol and inspection configuration.</li><li>Alert volume and quality depend on network placement, interface configuration and rule tuning.</li><li>The project is a monitoring prototype and should not be represented as a complete enterprise security platform.</li></ul>
+<h3>Potential future enhancements</h3><ul><li>Add and maintain custom Suricata rules for relevant detection scenarios.</li><li>Introduce alert correlation to group related events and reduce repetitive noise.</li><li>Integrate trusted threat-intelligence feeds.</li><li>Improve prioritisation, investigation context and incident reporting.</li><li>Expand dashboard visualisations and operational health monitoring.</li><li>Add automated tests for event parsing, database operations and dashboard data.</li></ul>
+</section>
+<section class="section" id="conclusion"><h2>12. Conclusion</h2>
+<p>The Signature-Based IDS demonstrates an end-to-end network security monitoring workflow by combining Suricata's detection capabilities with a Python processing layer, SQLite persistence and a Streamlit interface. It brings together practical concepts from network traffic inspection, rule-based detection, structured security logging, database management and dashboard development.</p>
+<p>The project also provides a foundation for further work in blue-team security operations, including alert triage, rule tuning, event correlation and incident investigation.</p>
+<div class="callout"><b>Repository:</b> <a href="https://github.com/abhilashchitte/Signature-Based-IDS" target="_blank" rel="noopener">github.com/abhilashchitte/Signature-Based-IDS</a><br><b>Author:</b> Abhilash CH</div>
+</section>
+</main>
+</div>
+<footer class="footer"><span>Signature-Based Intrusion Detection System · Project Report</span><span>Source repository: <a href="https://github.com/abhilashchitte/Signature-Based-IDS" target="_blank" rel="noopener">GitHub</a></span></footer>
+</div>
+</body>
+</html>
