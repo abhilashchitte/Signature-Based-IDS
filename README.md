@@ -118,11 +118,12 @@ Main/
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+mkdir SBD
 cd SBD
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 ```
 
-### 2. Create a Virtual Environment( To Isolate the project python requirements)
+### 2. Create a Virtual Environment( To isolate the project python requirements)
 
 ```bash
 python3 -m venv IDS
@@ -146,6 +147,7 @@ Ensure Suricata is installed and configured to monitor the appropriate network i
 ```bash
 sudo nano /etc/suricata/suricata.yaml
 ```
+search for interface after command( Generally doesn't require any configurations)
 
 Verify the installation:
 
@@ -157,7 +159,23 @@ Ensure the EVE JSON logging output is enabled and that the application is config
 
 ### 5. Launch the Application
 
+```bash
+sudo systemctl start suricata
+```
+
 Ensure Suricata is running and generating EVE JSON events.
+
+```bash
+sudo tail -f /var/log/suricata/eve.json
+```
+
+Open another terminal and run
+
+```bash
+nslookup google.com
+```
+
+Now you can check the tail of eve.json file generating events
 
 Start the Streamlit application:
 
@@ -170,6 +188,8 @@ Open the local dashboard using the URL displayed in the terminal.
 ## 🧪 Testing and Validation
 
 The system can be evaluated in an isolated test environment by generating controlled network traffic and monitoring the resulting Suricata events.
+
+***You can test your IDS setup by running test python file from test folder ( Run test files in the same venv as the project)***
 
 Suggested validation activities:
 
